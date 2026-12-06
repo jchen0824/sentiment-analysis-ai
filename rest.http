@@ -1,0 +1,20 @@
+# Start the local development server with: make dev
+# Run individual requests with a compatible HTTP client, such as VS Code REST Client.
+@baseUrl = http://127.0.0.1:8000
+
+### Health check — expected: HTTP 200, {"status":"ok"}
+GET {{baseUrl}}/health
+Accept: application/json
+
+### OpenAPI schema — expected: HTTP 200 with the API specification
+GET {{baseUrl}}/openapi.json
+Accept: application/json
+
+### Sentiment Analysis — expected: HTTP 200 with the sentiment analysis result
+POST {{baseUrl}}/sentiment-analysis
+Content-Type: application/json
+Accept: application/json
+
+{
+    "transcript": "Demand for our cloud services exceeded expectations, but hardware sales fell."
+}
